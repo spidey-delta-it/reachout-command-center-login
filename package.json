@@ -1,0 +1,60 @@
+{
+  "name": "reachout-command-center",
+  "version": "2.3.0",
+  "description": "Reachout Command Center \u2014 Fleet Monitor",
+  "main": "src/main.js",
+  "author": {
+    "name": "Reachout Media Tech",
+    "email": "admin@reachoutmediatech.info"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --windows --x64"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "info.reachoutmediatech.commandcenter",
+    "productName": "Reachout Command Center",
+    "copyright": "Copyright \u00a9 2024 Reachout Media Tech",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Reachout Command Center",
+      "license": "build/license.txt",
+      "language": "1033",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

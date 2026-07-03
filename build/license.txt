@@ -1,0 +1,10 @@
+REACHOUT COMMAND CENTER
+End User License Agreement
+
+Copyright (c) 2024 Reachout Media Tech
+All rights reserved.
+
+This software is proprietary to Reachout Media Tech.
+Unauthorized copying, distribution or modification is prohibited.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
