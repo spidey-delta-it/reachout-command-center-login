@@ -1,0 +1,66 @@
+name: Build Windows Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number (e.g. 2.3.0)'
+        required: false
+        default: '2.3.0'
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Stamp version in package.json
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json | ConvertFrom-Json
+          $pkg.version = "${{ github.event.inputs.version }}"
+          $pkg | ConvertTo-Json -Depth 10 | Set-Content package.json
+          Write-Host "Version set to: ${{ github.event.inputs.version }}"
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build Windows installer
+        run: npm run build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.event.inputs.version }}
+          name: Reachout Command Center v${{ github.event.inputs.version }}
+          body: |
+            ## Reachout Command Center v${{ github.event.inputs.version }}
+
+            ### What's new in this release
+            - 60-second sync interval (fixed migration from old 30s default)
+            - Background refresh is now completely silent and non-disruptive
+            - Professional loading screen on startup
+            - Clean installer: Welcome → License → Install → Finish (with optional launch)
+            - Consistent version number across app, title, and installer
+
+            ### Installation
+            1. Download `Reachout Command Center Setup.exe` below
+            2. Double-click → Next → Accept License → Install → Finish
+            3. No Node.js or any other software required
+          files: dist/*.exe
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
